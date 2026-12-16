@@ -8,11 +8,18 @@
   body { margin:0; font-family:Montserrat, Arial, sans-serif; background:#fff; color:#050F41; }
   h1 { font-size:1.3rem; text-align:center; margin:28px 16px 4px; }
   p.sub { text-align:center; margin:0 16px 26px; font-size:.85rem; color:#5a6078; }
-  .grade { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:28px 22px; max-width:1100px; margin:0 auto; padding:0 20px 40px; align-items:start; }
+  .grade { display:grid; grid-template-columns:repeat(3,1fr); gap:28px 22px; max-width:960px; margin:0 auto; padding:0 20px 40px; align-items:start; }
   .item { display:block; text-decoration:none; color:inherit; text-align:center; }
   .item img { width:100%; height:auto; display:block; border:1px solid #d5d9e6; box-shadow:0 2px 6px rgba(5,15,65,.12); transition:box-shadow .15s, transform .15s; }
   .item:hover img, .item:focus img { box-shadow:0 4px 14px rgba(5,15,65,.3); transform:translateY(-2px); }
   .item span { display:block; margin-top:9px; font-size:.88rem; font-weight:600; line-height:1.3; }
+  .modal { position:fixed; inset:0; background:rgba(5,15,65,.55); display:none; align-items:center; justify-content:center; z-index:10; padding:16px; }
+  .modal.on { display:flex; }
+  .caixa { background:#fff; border-radius:10px; padding:22px 24px 18px; width:100%; max-width:340px; box-shadow:0 10px 40px rgba(0,0,0,.35); }
+  .caixa h2 { font-size:1.05rem; margin:0 0 14px; text-align:center; }
+  .caixa a.op { display:block; padding:11px 14px; margin:0 0 8px; border:1px solid #d5d9e6; border-radius:7px; text-decoration:none; color:#050F41; font-weight:600; font-size:.92rem; text-align:center; }
+  .caixa a.op:hover, .caixa a.op:focus { background:#050F41; color:#fff; }
+  .caixa button { display:block; margin:6px auto 0; background:none; border:0; color:#5a6078; font-size:.85rem; cursor:pointer; }
 </style>
 </head>
 <body>
@@ -24,6 +31,30 @@
     <a class="item" href="gestanteSaudavel.pdf" target="_blank" rel="noopener"><img src="img/gestanteSaudavel.jpg" alt="Perícia Menor Gestante Saudável (Anexo K)" loading="lazy"><span>Perícia Menor Gestante Saudável (Anexo K)</span></a>
     <a class="item" href="periciaMenor.pdf" target="_blank" rel="noopener"><img src="img/periciaMenor.jpg" alt="Perícia Menor (Anexo G)" loading="lazy"><span>Perícia Menor (Anexo G)</span></a>
     <a class="item" href="papeletaDispensa.pdf" target="_blank" rel="noopener"><img src="img/papeletaDispensa.jpg" alt="Papeleta de Dispensa (Anexo I)" loading="lazy"><span>Papeleta de Dispensa (Anexo I)</span></a>
+    <a class="item" href="#" id="abrePedido" role="button"><img src="img/pedidoParecer.jpg" alt="Pedido de Parecer (Anexo D)" loading="lazy"><span>Pedido de Parecer (Anexo D)</span></a>
   </div>
+  <div class="modal" id="modalPedido" role="dialog" aria-modal="true" aria-labelledby="tituloPedido">
+    <div class="caixa">
+      <h2 id="tituloPedido">Pedido de Parecer (Anexo D)</h2>
+      <a class="op" href="pedidoParecerGenerico.pdf" target="_blank" rel="noopener">Genérico</a>
+      <a class="op" href="pedidoParecerCardiologia.pdf" target="_blank" rel="noopener">Cardiologia</a>
+      <a class="op" href="pedidoParecerOrtopedia.pdf" target="_blank" rel="noopener">Ortopedia</a>
+      <a class="op" href="pedidoParecerPsiquiatria.pdf" target="_blank" rel="noopener">Psiquiatria</a>
+      <a class="op" href="pedidoParecerPsicologia.pdf" target="_blank" rel="noopener">Psicologia</a>
+      <button type="button" id="fechaPedido">Fechar</button>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var m = document.getElementById('modalPedido');
+      function abre(e) { e.preventDefault(); m.classList.add('on'); }
+      function fecha() { m.classList.remove('on'); }
+      document.getElementById('abrePedido').addEventListener('click', abre);
+      document.getElementById('fechaPedido').addEventListener('click', fecha);
+      m.addEventListener('click', function (e) { if (e.target === m) fecha(); });
+      m.querySelectorAll('a.op').forEach(function (a) { a.addEventListener('click', fecha); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fecha(); });
+    })();
+  </script>
 </body>
 </html>
