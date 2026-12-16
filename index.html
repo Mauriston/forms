@@ -13,6 +13,16 @@
   .item img { width:100%; height:auto; display:block; border:1px solid #d5d9e6; box-shadow:0 2px 6px rgba(5,15,65,.12); transition:box-shadow .15s, transform .15s; }
   .item:hover img, .item:focus img { box-shadow:0 4px 14px rgba(5,15,65,.3); transform:translateY(-2px); }
   .item span { display:block; margin-top:9px; font-size:.88rem; font-weight:600; line-height:1.3; }
+  .acc { max-width:960px; margin:0 auto; padding:0 20px 40px; }
+  .sec { margin:0 0 14px; border:1px solid #d5d9e6; border-radius:8px; overflow:hidden; }
+  .sec h2 { margin:0; font-size:1rem; }
+  .cab { width:100%; display:flex; align-items:center; justify-content:space-between; padding:14px 18px; background:#eef1fb; color:#050F41; border:0; border-left:4px solid #FAB932; font:inherit; font-weight:700; letter-spacing:.04em; cursor:pointer; text-align:left; }
+  .cab:hover, .cab:focus-visible { background:#e1e6f7; outline:none; }
+  .cab i { width:9px; height:9px; border-right:2px solid #050F41; border-bottom:2px solid #050F41; transform:rotate(45deg); transition:transform .2s; margin-right:4px; }
+  .cab[aria-expanded="true"] i { transform:rotate(-135deg); margin-top:6px; }
+  .pnl[hidden] { display:none; }
+  .pnl { padding:22px 0 6px; }
+  .pnl .grade { padding:0 18px 18px; }
   .modal { position:fixed; inset:0; background:rgba(5,15,65,.55); display:none; align-items:center; justify-content:center; z-index:10; padding:16px; }
   .modal.on { display:flex; }
   .caixa { background:#fff; border-radius:10px; padding:22px 24px 18px; width:100%; max-width:340px; box-shadow:0 10px 40px rgba(0,0,0,.35); }
@@ -25,17 +35,31 @@
 <body>
   <h1>Formulários da Junta Regular de Saúde</h1>
   <p class="sub">Hospital Naval de Recife — clique para abrir e preencher na tela (Chrome ou Firefox, no computador)</p>
-  <div class="grade">
-    <a class="item" href="examesComplSimples.pdf" target="_blank" rel="noopener"><img src="img/examesComplSimples.jpg" alt="Exames Complementares" loading="lazy"><span>Exames Complementares</span></a>
-    <a class="item" href="comparecimento.pdf" target="_blank" rel="noopener"><img src="img/comparecimento.jpg" alt="Declaração de Comparecimento" loading="lazy"><span>Declaração de Comparecimento</span></a>
-    <a class="item" href="gestanteSaudavel.pdf" target="_blank" rel="noopener"><img src="img/gestanteSaudavel.jpg" alt="Perícia Menor Gestante Saudável (Anexo K)" loading="lazy"><span>Perícia Menor Gestante Saudável (Anexo K)</span></a>
-    <a class="item" href="periciaMenor.pdf" target="_blank" rel="noopener"><img src="img/periciaMenor.jpg" alt="Perícia Menor (Anexo G)" loading="lazy"><span>Perícia Menor (Anexo G)</span></a>
-    <a class="item" href="papeletaDispensa.pdf" target="_blank" rel="noopener"><img src="img/papeletaDispensa.jpg" alt="Papeleta de Dispensa (Anexo I)" loading="lazy"><span>Papeleta de Dispensa (Anexo I)</span></a>
-    <a class="item" href="#" id="abrePedido" role="button"><img src="img/pedidoParecer.jpg" alt="Pedido de Parecer (Anexo D)" loading="lazy"><span>Pedido de Parecer (Anexo D)</span></a>
-  <a class="item" href="examesOdontologico.pdf" target="_blank" rel="noopener"><img src="img/examesOdontologico.jpg" alt="Requisição de Exame Odontológico" loading="lazy"><span>Requisição de Exame Odontológico</span></a>
-  <a class="item" href="examesOdontoAudio.pdf" target="_blank" rel="noopener"><img src="img/examesOdontoAudio.jpg" alt="Requisição de Exame Odontológico e Audiometria" loading="lazy"><span>Requisição de Exame Odontológico e Audiometria</span></a>
-  <a class="item" href="examesRxEcg.pdf" target="_blank" rel="noopener"><img src="img/examesRxEcg.jpg" alt="Exames Complementares: Radiografia de Tórax e ECG" loading="lazy"><span>Exames Complementares: Radiografia de Tórax e ECG</span></a>
-  <a class="item" href="examesMamasGineco.pdf" target="_blank" rel="noopener"><img src="img/examesMamasGineco.jpg" alt="Exames Complementares: Ginecológico e Mamas (2 páginas)" loading="lazy"><span>Exames Complementares: Ginecológico e Mamas (2 páginas)</span></a>
+  <div class="acc">
+    <section class="sec">
+      <h2><button type="button" class="cab" id="cabMed" aria-expanded="false" aria-controls="pnlMed"><span>MÉDICOS</span><i aria-hidden="true"></i></button></h2>
+      <div class="pnl" id="pnlMed" role="region" aria-labelledby="cabMed" hidden>
+        <div class="grade">
+          <a class="item" href="examesComplSimples.pdf" target="_blank" rel="noopener"><img src="img/examesComplSimples.jpg" alt="Exames Complementares" loading="lazy"><span>Exames Complementares</span></a>
+          <a class="item" href="comparecimento.pdf" target="_blank" rel="noopener"><img src="img/comparecimento.jpg" alt="Declaração de Comparecimento" loading="lazy"><span>Declaração de Comparecimento</span></a>
+          <a class="item" href="gestanteSaudavel.pdf" target="_blank" rel="noopener"><img src="img/gestanteSaudavel.jpg" alt="Perícia Menor Gestante Saudável (Anexo K)" loading="lazy"><span>Perícia Menor Gestante Saudável (Anexo K)</span></a>
+          <a class="item" href="periciaMenor.pdf" target="_blank" rel="noopener"><img src="img/periciaMenor.jpg" alt="Perícia Menor (Anexo G)" loading="lazy"><span>Perícia Menor (Anexo G)</span></a>
+          <a class="item" href="papeletaDispensa.pdf" target="_blank" rel="noopener"><img src="img/papeletaDispensa.jpg" alt="Papeleta de Dispensa (Anexo I)" loading="lazy"><span>Papeleta de Dispensa (Anexo I)</span></a>
+          <a class="item" href="#" id="abrePedido" role="button"><img src="img/pedidoParecer.jpg" alt="Pedido de Parecer (Anexo D)" loading="lazy"><span>Pedido de Parecer (Anexo D)</span></a>
+        </div>
+      </div>
+    </section>
+    <section class="sec">
+      <h2><button type="button" class="cab" id="cabSec" aria-expanded="false" aria-controls="pnlSec"><span>SECRETÁRIA</span><i aria-hidden="true"></i></button></h2>
+      <div class="pnl" id="pnlSec" role="region" aria-labelledby="cabSec" hidden>
+        <div class="grade">
+          <a class="item" href="examesOdontoAudioEcgRx.pdf" target="_blank" rel="noopener"><img src="img/examesOdontoAudioEcgRx.jpg" alt="Odonto, Audiometria, ECG e RX" loading="lazy"><span>Odonto, Audiometria, ECG e RX</span></a>
+          <a class="item" href="examesMamasGineco.pdf" target="_blank" rel="noopener"><img src="img/examesMamasGineco.jpg" alt="Exame Ginecológico, Colpocitologia, Mamografia e USG" loading="lazy"><span>Exame Ginecológico, Colpocitologia, Mamografia e USG</span></a>
+          <a class="item" href="examesEcoEcg.pdf" target="_blank" rel="noopener"><img src="img/examesEcoEcg.jpg" alt="Ecocardiograma e Eletrocardiograma" loading="lazy"><span>Ecocardiograma e Eletrocardiograma</span></a>
+          <a class="item" href="examesLaboratorio.pdf" target="_blank" rel="noopener"><img src="img/examesLaboratorio.jpg" alt="Laboratório" loading="lazy"><span>Laboratório</span></a>
+        </div>
+      </div>
+    </section>
   </div>
   <div class="modal" id="modalPedido" role="dialog" aria-modal="true" aria-labelledby="tituloPedido">
     <div class="caixa">
@@ -50,6 +74,20 @@
   </div>
   <script>
     (function () {
+      var cabs = document.querySelectorAll('.cab');
+      cabs.forEach(function (c) {
+        c.addEventListener('click', function () {
+          var abrir = c.getAttribute('aria-expanded') !== 'true';
+          cabs.forEach(function (o) {
+            o.setAttribute('aria-expanded', 'false');
+            document.getElementById(o.getAttribute('aria-controls')).hidden = true;
+          });
+          if (abrir) {
+            c.setAttribute('aria-expanded', 'true');
+            document.getElementById(c.getAttribute('aria-controls')).hidden = false;
+          }
+        });
+      });
       var m = document.getElementById('modalPedido');
       function abre(e) { e.preventDefault(); m.classList.add('on'); }
       function fecha() { m.classList.remove('on'); }
