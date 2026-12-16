@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formulários JRS/HNRe</title>
+<style>
+  :root { --azul:#050F41; --ouro:#FAB932; --verde:#079551; --fundo:#f4f6fb; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Montserrat, Arial, sans-serif; background:var(--fundo); color:#1b1f33; }
+  header { background:var(--azul); color:#fff; padding:28px 20px; border-bottom:5px solid var(--ouro); }
+  header h1 { margin:0 auto; max-width:860px; font-size:1.5rem; }
+  header p { margin:6px auto 0; max-width:860px; font-size:.95rem; opacity:.85; }
+  main { max-width:860px; margin:0 auto; padding:24px 20px 40px; }
+  .aviso { background:#fff8e6; border-left:4px solid var(--ouro); padding:12px 14px; border-radius:6px; font-size:.9rem; margin-bottom:22px; }
+  ul { list-style:none; margin:0; padding:0; display:grid; gap:12px; }
+  a.cartao { display:block; background:#fff; border:1px solid #d8ddea; border-left:5px solid var(--azul); border-radius:8px; padding:14px 16px; text-decoration:none; color:inherit; }
+  a.cartao:hover, a.cartao:focus { border-left-color:var(--verde); box-shadow:0 2px 8px rgba(5,15,65,.15); }
+  .titulo { font-weight:700; color:var(--azul); }
+  .desc { font-size:.88rem; color:#4a5068; margin-top:3px; }
+  h2 { font-size:1rem; color:var(--azul); margin:26px 0 10px; }
+  footer { text-align:center; font-size:.8rem; color:#6a7088; padding-bottom:30px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Formulários da Junta Regular de Saúde</h1>
+  <p>Hospital Naval de Recife — impressos preenchíveis na tela</p>
+</header>
+<main>
+  <div class="aviso">Clique no formulário para abrir no navegador, preencha na tela e depois imprima ou salve. Use o <strong>Chrome ou o Firefox no computador</strong>: no celular e em alguns visualizadores, menus e máscaras podem não funcionar.</div>
+
+  <h2>Receituário e solicitações</h2>
+  <ul>
+    <li><a class="cartao" href="receituario.pdf"><div class="titulo">Receituário</div><div class="desc">A4 retrato, uma via, com itens de prescrição.</div></a></li>
+    <li><a class="cartao" href="receituarioDuplo.pdf"><div class="titulo">Receituário duplo</div><div class="desc">Duas vias na mesma folha; o que for digitado na via da esquerda é copiado para a da direita. Menu de médicos.</div></a></li>
+    <li><a class="cartao" href="receituarioSolicitacao.pdf"><div class="titulo">Solicitação</div><div class="desc">Campos “Solicito” e “Indicação”, para exames e procedimentos.</div></a></li>
+  </ul>
+
+  <h2>Exames</h2>
+  <ul>
+    <li><a class="cartao" href="examesComplSimples.pdf"><div class="titulo">Requisição de Exames Complementares</div><div class="desc">Campo único para a lista de exames.</div></a></li>
+    <li><a class="cartao" href="examesComplDupla.pdf"><div class="titulo">Requisição de Exames Complementares — duas colunas</div><div class="desc">Lista de exames em duas colunas, texto à esquerda.</div></a></li>
+    <li><a class="cartao" href="solLaboratorio.pdf"><div class="titulo">Solicitação de Exames da Inspeção de Saúde</div><div class="desc">Exames laboratoriais e complementares da IS, com seleção por marcação.</div></a></li>
+  </ul>
+
+  <h2>Declarações e perícia</h2>
+  <ul>
+    <li><a class="cartao" href="comparecimento.pdf"><div class="titulo">Declaração de Comparecimento</div><div class="desc">Data, horários e finalidade do comparecimento.</div></a></li>
+    <li><a class="cartao" href="gestanteSaudavel.pdf"><div class="titulo">Perícia Menor para Gestante Saudável</div><div class="desc">Dispensas por mês de gestação, com menu de assinatura dos médicos.</div></a></li>
+  </ul>
+</main>
+<footer>Junta Regular de Saúde — Hospital Naval de Recife</footer>
+</body>
+</html>
